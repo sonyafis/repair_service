@@ -22,16 +22,19 @@ def get_db():
 
 @app.on_event("startup")
 def startup():
-    # 2. Теперь create_all точно увидит таблицу 'users' и 'requests'
     models.Base.metadata.create_all(bind=database.engine)
-    
     db = database.SessionLocal()
     try:
-        # Сиды
         if not db.query(models.User).first():
-            db.add(models.User(username="Диспетчер (Иван)", role="dispatcher"))
-            db.add(models.User(username="Мастер (Петр)", role="master"))
-            db.add(models.User(username="Мастер (Сидор)", role="master"))
+            # Пользователи
+            db.add(models.User(id=1, username="Диспетчер (Иван)", role="dispatcher"))
+            db.add(models.User(id=2, username="Мастер (Петр)", role="master"))
+            db.add(models.User(id=3, username="Мастер (Сидор)", role="master"))
+            
+            # Несколько заявок для проверки
+            db.add(models.Request(clientName="Алексей", phone="111", address="ул. Ленина 1", problemText="Сломался замок", status="new"))
+            db.add(models.Request(clientName="Мария", phone="222", address="ул. Мира 5", problemText="Течет батарея", status="new"))
+            
             db.commit()
     finally:
         db.close()
