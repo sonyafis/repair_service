@@ -1,0 +1,15 @@
+/* Кастомная анимация для уведомлений */
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Стили для таблицы, чтобы она не "прыгала" */
+table {
+    border-collapse: separate;
+    border-spacing: 0 10px;
+}

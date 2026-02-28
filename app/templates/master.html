@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h2 class="text-2xl font-bold mb-6">Заявки мастера: {{ user.username }}</h2>
+
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    {% for r in requests %}
+    <div class="bg-white p-5 rounded-lg shadow-md border-t-4 
+        {% if r.status == 'assigned' %}border-blue-400{% elif r.status == 'in_progress' %}border-yellow-400{% else %}border-green-400{% endif %}">
+        
+        <div class="flex justify-between items-start mb-3">
+            <span class="text-xs font-bold text-gray-400 uppercase">ID #{{r.id}}</span>
+            <span class="text-xs font-bold px-2 py-1 rounded {% if r.status == 'in_progress' %}bg-yellow-100 text-yellow-700{% else %}bg-gray-100{% endif %}">
+                {{r.status}}
+            </span>
+        </div>
+        
+        <h3 class="font-bold text-lg mb-1">{{r.clientName}}</h3>
+        <p class="text-sm text-gray-600 mb-4 italic">{{r.address}}</p>
+        
+        <div class="bg-gray-50 p-3 rounded text-sm mb-4 border">
+            <strong>Проблема:</strong><br>
+            {{r.problemText}}
+        </div>
+
+        <div class="flex gap-2">
+            {% if r.status == 'assigned' %}
+            <form action="/api/requests/{{r.id}}/take_ui" method="post" class="w-full">
+                <button class="w-full bg-indigo-600 text-white py-2 rounded font-bold hover:bg-indigo-700 transition">Взять в работу</button>
+            </form>
+            {% elif r.status == 'in_progress' %}
+            <form action="/api/requests/{{r.id}}/complete" method="post" class="w-full">
+                <button class="w-full bg-green-600 text-white py-2 rounded font-bold hover:bg-green-700 transition">Завершить</button>
+            </form>
+            {% else %}
+                <div class="w-full text-center text-green-600 font-bold py-2">Выполнено ✓</div>
+            {% endif %}
+        </div>
+    </div>
+    {% else %}
+    <div class="col-span-full text-center py-12 text-gray-400 bg-white rounded shadow">
+        На вас пока не назначено ни одной заявки.
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

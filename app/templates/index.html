@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="max-w-md mx-auto mt-10">
+    <div class="bg-white p-8 rounded-xl shadow-lg border border-gray-100">
+        <h2 class="text-2xl font-bold mb-6 text-center text-gray-800">Вход в систему</h2>
+        
+        {% if user %}
+            <div class="text-center">
+                <div class="mb-2 text-gray-500 text-sm">Вы вошли как:</div>
+                <div class="text-xl font-bold text-indigo-600 mb-6">{{ user.username }} ({{ user.role }})</div>
+                <div class="space-y-3">
+                    {% if user.role == 'dispatcher' %}
+                        <a href="/dispatcher" class="block w-full bg-indigo-600 text-white py-3 rounded-lg font-bold hover:bg-indigo-700 transition">В панель диспетчера</a>
+                    {% else %}
+                        <a href="/master" class="block w-full bg-indigo-600 text-white py-3 rounded-lg font-bold hover:bg-indigo-700 transition">В панель мастера</a>
+                    {% endif %}
+                    <a href="/auth/logout" class="block w-full text-red-500 text-sm hover:underline mt-4">Выйти</a>
+                </div>
+            </div>
+        {% else %}
+            <div class="grid gap-3">
+                <p class="text-sm text-center text-gray-500 mb-2">Выберите аккаунт для входа:</p>
+                {% for u in all_users %}
+                <a href="/auth/login/{{u.id}}" class="flex justify-between items-center p-4 border rounded-lg hover:border-indigo-500 hover:bg-indigo-50 transition">
+                    <span class="font-bold text-gray-700">{{ u.username }}</span>
+                    <span class="text-xs text-gray-400 uppercase">{{ u.role }}</span>
+                </a>
+                {% endfor %}
+            </div>
+        {% endif %}
+    </div>
+    <div class="mt-8 text-center">
+        <a href="/request/new" class="text-blue-600 font-bold hover:underline">Я клиент, мне нужен ремонт →</a>
+    </div>
+</div>
+{% endblock %}

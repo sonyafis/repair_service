@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repair Service</title>
+    <!-- Tailwind CSS (CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Резервные стили, если CDN не загрузится */
+        body { font-family: sans-serif; background-color: #f3f4f6; margin: 0; }
+        nav { background: #1e293b; color: white; padding: 1rem; display: flex; justify-content: space-between; }
+        .container { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        a { text-decoration: none; color: inherit; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen">
+    <nav class="bg-slate-800 p-4 text-white shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <a href="/" class="text-xl font-bold tracking-tight flex items-center">
+                <span class="mr-2">🛠</span> RepairService
+            </a>
+            <div class="space-x-4 flex items-center">
+                <a href="/request/new" class="text-sm hover:text-blue-300">Создать заявку</a>
+                <a href="/dispatcher" class="text-sm hover:text-blue-300">Диспетчер</a>
+                <a href="/master" class="text-sm hover:text-blue-300">Мастер</a>
+                <a href="/auth/logout" class="bg-red-500 hover:bg-red-600 px-3 py-1 rounded text-xs transition">Выход</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto p-6">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>
